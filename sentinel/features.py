@@ -198,10 +198,16 @@ async def _setup_save(ctx: UserContext, closeables: list) -> None:
         from banner.commands import register_help_section
         from save.commands import SaveCommands, help_section
         from save.saver import MessageSaver
+        from save.ttl import TtlAutoSaver
 
-        SaveCommands(
-            ctx.client, MessageSaver(ctx.client, ctx.store), prefix=ctx.prefix
-        ).register()
+        saver = MessageSaver(ctx.client, ctx.store)
+        SaveCommands(ctx.client, saver, prefix=ctx.prefix).register()
+
+        # Auto-save self-destructing media (toggle: .save ttl on|off).
+        ttl_saver = TtlAutoSaver(ctx.client, saver, ctx.store, prefix=ctx.prefix)
+        await ttl_saver.start()
+        ttl_saver.register()
+
         register_help_section(help_section())
         logger.info("User %s: save enabled", ctx.user_id)
     except Exception:  # noqa: BLE001

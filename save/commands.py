@@ -28,6 +28,8 @@ def help_section() -> str:
             "💾 Save",
             ".save           (reply) → Saved Messages",
             ".save <n>       last n messages of this chat",
+            ".save ttl on    auto-save self-destructing media",
+            ".save ttl off   stop auto-saving them",
         ]
     )
 
